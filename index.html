@@ -183,15 +183,12 @@ button,.btn{font:inherit;min-height:44px;border-radius:10px;cursor:pointer}:focu
 <article class="card hi"><span class="tag p">Хамгийн их сонгогддог</span><h3>Баг</h3><div class="amt">4.5 сая ₮ <small>/ 1 сар</small></div><ul><li>Сонсох + 2 хөтөлбөр (6–9 цаг)</li><li>Танай ажлын prompt сан, заавар</li><li>AI ашиглах журам</li><li>2 долоо хоног дагаж туслах</li></ul></article>
 <article class="card"><span class="tag">Байгууллага</span><h3>Бүрэн нэвтрүүлэлт</h3><div class="amt">Тохиролцоно</div><ul><li>Хэлтэс бүрд тусдаа хөтөлбөр</li><li>Нууцлалын кодлогч, хяналтын хүснэгт</li><li>3 сар дагаж туслах, KPI тайлан</li><li>Google Workspace / Microsoft 365 автоматжуулалт</li></ul></article>
 </div>
-<p class="note">Үнэ, хуваарь нь жишээ — өөрийн үнээр солино.</p>
+<p class="note">Үнэ нь жишээ — өөрийн үнээр солино.</p>
 </div></section>
 
 <style>
 .pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 32px}
 .pr div{padding-top:14px;border-top:2px solid var(--sky)}.pr p{color:var(--mute);margin:8px 0 0}
-.sched{width:100%;border-collapse:collapse;margin-top:8px}.sched th,.sched td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}.sched th{color:var(--sky);font-size:14px;font-weight:600}
-.sched td:first-child{white-space:nowrap;font-weight:700}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--sky);font-size:13px}.stack td:empty{display:none}}
 </style>
 <section class="band alt" id="zarchim"><div class="in">
 <h2>Аюулгүй ашиглах зарчим</h2>
@@ -204,10 +201,6 @@ button,.btn{font:inherit;min-height:44px;border-radius:10px;cursor:pointer}:focu
 <div><h3>Хууль, татварын асуудлыг мэргэжилтэнд</h3><p>AI нь хуульч, нягтлан, татварын зөвлөхийг орлохгүй. Тэдний дүгнэлт шаардлагатай газрыг ялгаж заана.</p></div>
 <div><h3>Хэмжиж, сайжруулна</h3><p>Хэрэглээ, хэмнэгдсэн цаг, алдааг бүртгэж журам, заавраа тогтмол шинэчилнэ.</p></div>
 </div>
-
-<h2 style="margin-top:56px">Ойрын нээлттэй сургалтууд</h2>
-<div class="scroll"><table class="sched stack"><thead><tr><th>Огноо</th><th>Хөтөлбөр</th><th>Хэлбэр</th><th>Цаг</th></tr></thead><tbody id="sched"></tbody></table></div>
-<p class="note">Хуваарь жишээ.</p>
 </div></section>
 
 <style>
@@ -322,9 +315,6 @@ try{localStorage.setItem('ai-tab',i)}catch(e){}}
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const c=+document.activeElement.dataset.i,n=(c+(e.key==='ArrowRight'?1:P.length-1))%P.length;tabs.children[n].focus();show(n)});
 let st=0;try{st=+(localStorage.getItem('ai-tab')||0);if(!P[st])st=0}catch(e){}show(st);
-
-const S=[["2027-01-14","AI-тай ажиллах үндэс","Онлайн шууд","15:00–18:00"],["2027-01-23","Оффис + AI","Нээлттэй танхим","10:00–17:00"],["2027-02-06","Хүний нөөцөд AI","Нээлттэй танхим","10:00–17:00"],["2027-02-18","Нягтлан, санхүүд AI","Онлайн шууд","2 өдөр, 15:00–18:00"]];
-document.getElementById('sched').innerHTML=S.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
 
 document.getElementById('chk').innerHTML=P.map(p=>`<label><input type="checkbox" value="${p.n}">${p.n}</label>`).join('');
 const v=id=>document.getElementById(id).value.trim();
