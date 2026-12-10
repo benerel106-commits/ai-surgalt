@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI сургалт ба нэвтрүүлэлт</title>
+<meta name="claude:search" content="Байгууллагын ажилтнуудад хиймэл оюуныг өдөр тутмын албан ажилд ашиглахыг заадаг сургалт, зөвлөх үйлчилгээний нэг хуудас вэб сайт. Онлайн болон танхимын хэлбэр, хөтөлбөрийн модулиуд, байгууллага дээр очиж ажиллах явц, багц, аюулгүй байдлын зарчим, захиалгын маягттай. Хар хөх дэвсгэр дээр цэнхэр, ягаан өнгөтэй, ноорог-prompt-шалгалтын зурагтай.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ажил хэрэгч, итгэл төрүүлэх, энгийн монгол хэл
+   IDEA: сургалтын ажлын дэвтэр — ноорог → заавар → хүний шалгалт
+   PICTURE: гурван хуудас урсгал, сүүлийнх нь «Хүн шалгав» тамгатай
+   COLOUR and TYPE: гүн тэнгис #0a2540, тэнгэр #8fd3ff, цагаан, ягаан #ff5c8a; Golos Text
+   LAYOUT: бүтэн өргөнтэй туузууд, 1240px агуулга, утсанд нэг багана */
+:root{color-scheme:light dark;--bg:#0a2540;--bg2:light-dark(#0e2f52,#08203a);--card:light-dark(#123a63,#0d2b4b);--ink:#fff;--mute:#b9cde3;--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(143,211,255,.22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;margin-bottom:12px}h3{font-size:20px;font-weight:700}
+.lead{color:var(--mute);max-width:66ch;margin:0 0 28px}.alt{background:var(--bg2)}
+.note{font-size:13px;color:var(--mute)}a{color:var(--sky)}
+button,.btn{font:inherit;min-height:44px;border-radius:10px;cursor:pointer}:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:9;background:rgba(10,37,64,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{font-weight:800;font-size:18px;color:#fff;text-decoration:none;white-space:nowrap}.logo b{color:var(--pink)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}.links a{flex:none;color:var(--mute);text-decoration:none;padding:10px;font-size:15px;border-radius:8px}.links a:hover{color:#fff}
+.cta{background:var(--pink);color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:700;white-space:nowrap}
+@media(max-width:820px){.links{display:none}.logo{margin-right:auto}}
+</style>
+<nav class="nav"><div class="in">
+<a class="logo" href="#top">Ухаалаг <b>ажил</b></a>
+<div class="links scroll"><a href="#helber">Хэлбэр</a><a href="#hotolbor">Хөтөлбөр</a><a href="#yavts">Явц</a><a href="#bagts">Багц</a><a href="#zarchim">Зарчим</a><a href="#asuult">Асуулт</a></div>
+<a class="cta" href="#zahialga">Сургалт захиалах</a>
+</div></nav>
+
+<style>
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,56px);font-weight:800;margin-bottom:18px}
+.hero p{font-size:18px;color:var(--mute);max-width:52ch;margin:0 0 24px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.ghost{border:1px solid var(--sky);color:var(--sky);text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.facts div{font-size:14px;color:var(--mute)}.facts b{display:block;color:#fff;font-size:22px}
+.pic{aspect-ratio:13/10;width:100%}.pic svg{width:100%;height:100%;display:block}
+.stamp{animation:st 1.2s .6s both}@keyframes st{from{opacity:0;transform:scale(1.4) rotate(-14deg)}to{opacity:1;transform:none}}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.pic{order:-1;max-width:520px}}
+</style>
+<header class="band hero" id="top"><div class="in">
+<div>
+<h1>Ажилтнууддаа хиймэл оюуныг өдөр тутмын ажилд нь ашиглахыг заана</h1>
+<p>Байгууллага дээр тань очиж эсвэл онлайнаар заана. Хамгийн их цаг авдаг ажлуудыг тань сонсоод, тэдгээрт тохирсон бэлэн заавар (prompt), ажлын журам бэлдэж өгнө. Сургалтын дараа ч дагаж тусална.</p>
+<div class="row"><a class="cta" href="#zahialga">Үнэгүй зөвлөгөө авах</a><a class="ghost" href="#hotolbor">Хөтөлбөр үзэх</a></div>
+<div class="facts"><div><b>Танхим ба онлайн</b>хоёр хэлбэрээр</div><div><b>3–12 цаг</b>хөтөлбөрийн урт</div><div><b>Монгол хэлээр</b>таны жинхэнэ ажил дээр</div></div>
+</div>
+<div class="pic" aria-hidden="true">
+<svg viewBox="0 0 520 400">
+<defs>
+<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbe9f6"/></linearGradient>
+<linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#4aa8e0"/></linearGradient>
+<symbol id="ln" viewBox="0 0 100 6"><rect width="100" height="6" rx="3" fill="#9fb4ca"/></symbol>
+</defs>
+<ellipse cx="265" cy="370" rx="230" ry="16" fill="#061a2e"/>
+<g transform="rotate(-7 95 210)">
+<rect x="22" y="110" width="140" height="190" rx="10" fill="#061a2e" transform="translate(6 8)"/>
+<rect x="22" y="110" width="140" height="190" rx="10" fill="url(#pg)"/>
+<use href="#ln" x="40" y="138" width="90" height="6"/><use href="#ln" x="40" y="156" width="104" height="6"/><use href="#ln" x="40" y="174" width="70" height="6"/>
+<path d="M40 200q20-10 40 0t40 0t20 0M40 222q25 10 50-2t50 4M40 246q20-8 44 2" stroke="#c3d2e2" stroke-width="5" fill="none" stroke-linecap="round"/>
+<text x="40" y="285" font-size="15" font-weight="700" fill="#0a2540">Ноорог</text>
+</g>
+<path d="M170 170q40-40 80-6" stroke="#8fd3ff" stroke-width="4" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
+<path d="M244 156l10 10-14 4z" fill="#8fd3ff"/>
+<rect x="196" y="76" width="140" height="210" rx="12" fill="#061a2e" transform="translate(6 8)"/>
+<rect x="196" y="76" width="140" height="210" rx="12" fill="url(#sk)"/>
+<rect x="196" y="76" width="140" height="40" rx="12" fill="#0a2540" opacity=".85"/>
+<text x="212" y="102" font-size="15" font-weight="700" fill="#8fd3ff">Заавар</text>
+<g fill="#0a2540"><rect x="212" y="132" width="76" height="8" rx="4"/><rect x="212" y="150" width="106" height="8" rx="4" opacity=".55"/><rect x="212" y="168" width="94" height="8" rx="4" opacity=".55"/><rect x="212" y="194" width="60" height="8" rx="4"/><rect x="212" y="212" width="100" height="8" rx="4" opacity=".55"/><rect x="212" y="230" width="84" height="8" rx="4" opacity=".55"/></g>
+<rect x="212" y="252" width="108" height="20" rx="10" fill="#fff" opacity=".9"/>
+<path d="M340 200q40 36 74 4" stroke="#8fd3ff" stroke-width="4" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
+<path d="M410 196l12 2-8 12z" fill="#8fd3ff"/>
+<g transform="rotate(5 430 210)">
+<rect x="360" y="104" width="140" height="200" rx="10" fill="#061a2e" transform="translate(6 8)"/>
+<rect x="360" y="104" width="140" height="200" rx="10" fill="url(#pg)"/>
+<rect x="378" y="124" width="84" height="9" rx="4.5" fill="#0a2540"/>
+<use href="#ln" x="378" y="146" width="104" height="6"/><use href="#ln" x="378" y="162" width="96" height="6"/><use href="#ln" x="378" y="178" width="104" height="6"/><use href="#ln" x="378" y="194" width="70" height="6"/>
+<g fill="none" stroke="#00a86b" stroke-width="4" stroke-linecap="round"><path d="M378 218l5 5 9-10"/><path d="M378 238l5 5 9-10"/></g>
+<use href="#ln" x="398" y="216" width="80" height="6"/><use href="#ln" x="398" y="236" width="66" height="6"/>
+<g class="stamp" style="transform-origin:448px 272px">
+<rect x="392" y="252" width="112" height="40" rx="8" fill="none" stroke="#ff5c8a" stroke-width="3.5" transform="rotate(-8 448 272)"/>
+<text x="448" y="278" text-anchor="middle" font-size="15" font-weight="800" fill="#ff5c8a" transform="rotate(-8 448 272)">Хүн шалгав</text>
+</g>
+</g>
+<circle cx="266" cy="40" r="24" fill="#ff5c8a"/><path d="M256 40l7 7 13-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+</div></header>
+
+<style>
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(143,211,255,.15);color:var(--sky)}
+.tag.p{background:rgba(255,92,138,.16);color:#ffb3c7}
+.card ul{margin:0;padding-left:18px;color:var(--mute)}.card li{margin:3px 0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}.meta b{color:#fff;font-weight:600}
+</style>
+<section class="band alt" id="helber"><div class="in">
+<h2>Сургалтын хэлбэр</h2>
+<p class="lead">Ажилтны тоо, байршил, цагтаа тохируулан сонгоно. Хэлбэр бүрт ижил агуулга, бэлэн prompt сан, гарын авлага өгнө.</p>
+<div class="grid4">
+<article class="card"><span class="tag p">Танхим · байгууллага дээр</span><h3>Байгууллагад очиж заах</h3><ul><li>Танай компьютер, танай баримт бичиг дээр гар дээр дадлага хийнэ</li><li>Өмнө нь ажлын урсгалтай танилцана</li><li>Хэлтэс тус бүрд тохирсон жишээ бэлдэнэ</li></ul><div class="meta"><span><b>5–25</b> хүн</span><span><b>3–12</b> цаг</span></div></article>
+<article class="card"><span class="tag">Онлайн · шууд</span><h3>Zoom / Google Meet</h3><ul><li>Орон нутаг, олон салбартай байгууллагад тохиромжтой</li><li>Бичлэг, слайдыг дараа нь үлдээнэ</li><li>Даалгаврыг онлайн хянаж, санал өгнө</li></ul><div class="meta"><span><b>5–40</b> хүн</span><span><b>2 × 2.5</b> цаг</span></div></article>
+<article class="card"><span class="tag">Нээлттэй танхим</span><h3>Олон байгууллагын бүлэг</h3><ul><li>Хувь хүн, жижиг баг бүртгүүлэн суух</li><li>Сар бүр хуваарьтай явагдана</li><li>Бусад байгууллагын туршлагаас суралцана</li></ul><div class="meta"><span><b>12–20</b> хүн</span><span><b>6</b> цаг</span></div></article>
+<article class="card"><span class="tag">Бие даах</span><h3>Видео хичээл + prompt сан</h3><ul><li>Өөрийн хурдаар үзэх богино хичээлүүд</li><li>Ажил тус бүрийн бэлэн заавар</li><li>Сард нэг удаа онлайн асуулт хариулт</li></ul><div class="meta"><span><b>Хязгааргүй</b></span><span><b>3 сар</b> эрх</span></div></article>
+</div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px}
+.tabs button{flex:none;background:transparent;color:var(--mute);border:1px solid var(--line);padding:8px 16px}
+.tabs button[aria-selected=true]{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:700}
+.prog{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+.mods{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.mods li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.mods .t{color:var(--sky);font-weight:700;white-space:nowrap}.mods p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.side{background:var(--card);border-radius:16px;padding:22px;border:1px solid var(--line);align-self:start}
+.side h4{margin:16px 0 6px;font-size:15px;color:var(--sky)}.side h4:first-child{margin-top:0}.side ul{margin:0;padding-left:18px;color:var(--mute)}
+@media(max-width:760px){.prog{grid-template-columns:1fr}}
+</style>
+<section class="band" id="hotolbor"><div class="in">
+<h2>Хөтөлбөрүүд</h2>
+<p class="lead">Бүх хөтөлбөр «AI ноорог гаргана, хүн шалгаж шийднэ» гэсэн зарчмаар явагдана. Модулиудыг таны ажилд тааруулж сольж болно.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="prog" id="prog" role="tabpanel"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;counter-reset:s;border-top:3px solid var(--sky)}
+.step{padding:18px 18px 8px 0;position:relative}
+.step::before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--pink);border:3px solid var(--bg2)}
+.step .w{font-size:13px;color:var(--sky);font-weight:700}.step p{color:var(--mute);margin:6px 0 0;font-size:15px}
+.give{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.give div{border-left:3px solid var(--pink);padding:4px 0 4px 14px}.give b{display:block}.give span{color:var(--mute);font-size:15px}
+</style>
+<section class="band alt" id="yavts"><div class="in">
+<h2>Байгууллага дээр хэрхэн ажилладаг вэ</h2>
+<p class="lead">Нэг удаагийн лекц биш. Сонсож, тохируулж, зааж, дараа нь үр дүнг хэмжинэ.</p>
+<div class="steps">
+<div class="step"><span class="w">1-р долоо хоног</span><h3>Сонсох</h3><p>Удирдлага, ажилтнуудтай ярилцаж хамгийн их цаг авдаг, давтагддаг ажлуудыг жагсаана.</p></div>
+<div class="step"><span class="w">1-р долоо хоног</span><h3>Сонгох</h3><p>AI тохирох 3–5 ажлыг сонгоно. Тохирохгүй газрыг ч шулуун хэлнэ.</p></div>
+<div class="step"><span class="w">2-р долоо хоног</span><h3>Бэлтгэх</h3><p>Тухайн ажлуудад prompt сан, алхам алхмаар заавар, ашиглах журам бэлдэнэ.</p></div>
+<div class="step"><span class="w">2-р долоо хоног</span><h3>Сургах</h3><p>Танхим эсвэл онлайнаар, ажилтны жинхэнэ ажил дээр дадлагажуулна.</p></div>
+<div class="step"><span class="w">3–4-р долоо хоног</span><h3>Дагаж туслах</h3><p>Асуулт хариулна, заавраа сайжруулна, эргэж очиж хэрэглээг шалгана.</p></div>
+<div class="step"><span class="w">Сарын эцэст</span><h3>Хэмжих</h3><p>Ажил бүрт хэмнэгдсэн цаг, хэрэглээний тайланг удирдлагад өгнө.</p></div>
+</div>
+<div class="give">
+<div><b>Prompt сан</b><span>Ажил тус бүрийн бэлэн, монгол хэлээрх заавар</span></div>
+<div><b>AI ашиглах журам</b><span>Юуг оруулж болох, болохгүйг тодорхой заасан</span></div>
+<div><b>Ажлын заавар, checklist</b><span>Давтагддаг ажлыг алхамчилсан баримт</span></div>
+<div><b>Нууцлалын кодлогч</b><span>Нэр, дансыг AI-д өгөхөөс өмнө кодолдог офлайн хэрэгсэл</span></div>
+<div><b>Хяналтын хүснэгт</b><span>Хэрэглээ, цагийн хэмнэлтийн KPI</span></div>
+<div><b>Гэрчилгээ</b><span>Сургалтад хамрагдсан ажилтан бүрт</span></div>
+</div>
+</div></section>
+
+<style>
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.price .card.hi{border:2px solid var(--pink)}
+.amt{font-size:clamp(28px,3vw,36px);font-weight:800;white-space:nowrap}.amt small{font-size:15px;color:var(--mute);font-weight:500}
+</style>
+<section class="band" id="bagts"><div class="in">
+<h2>Багцууд</h2>
+<p class="lead">Ажилтны тоо, хөтөлбөрийн хэмжээгээр үнэ өөрчлөгдөнө. Эхний ярилцлага үнэгүй.</p>
+<div class="price">
+<article class="card"><span class="tag">Эхлэл</span><h3>Нэг удаагийн сургалт</h3><div class="amt">1.5 сая ₮ <small>/ 3 цаг</small></div><ul><li>«AI-тай ажиллах үндэс» хөтөлбөр</li><li>20 хүртэл ажилтан</li><li>Ерөнхий prompt сан</li></ul></article>
+<article class="card hi"><span class="tag p">Хамгийн их сонгогддог</span><h3>Баг</h3><div class="amt">4.5 сая ₮ <small>/ 1 сар</small></div><ul><li>Сонсох + 2 хөтөлбөр (6–9 цаг)</li><li>Танай ажлын prompt сан, заавар</li><li>AI ашиглах журам</li><li>2 долоо хоног дагаж туслах</li></ul></article>
+<article class="card"><span class="tag">Байгууллага</span><h3>Бүрэн нэвтрүүлэлт</h3><div class="amt">Тохиролцоно</div><ul><li>Хэлтэс бүрд тусдаа хөтөлбөр</li><li>Нууцлалын кодлогч, хяналтын хүснэгт</li><li>3 сар дагаж туслах, KPI тайлан</li><li>Google Workspace / Microsoft 365 автоматжуулалт</li></ul></article>
+</div>
+<p class="note">Үнэ, хуваарь нь жишээ — өөрийн үнээр солино.</p>
+</div></section>
+
+<style>
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 32px}
+.pr div{padding-top:14px;border-top:2px solid var(--sky)}.pr p{color:var(--mute);margin:8px 0 0}
+.sched{width:100%;border-collapse:collapse;margin-top:8px}.sched th,.sched td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}.sched th{color:var(--sky);font-size:14px;font-weight:600}
+.sched td:first-child{white-space:nowrap;font-weight:700}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--sky);font-size:13px}.stack td:empty{display:none}}
+</style>
+<section class="band alt" id="zarchim"><div class="in">
+<h2>Аюулгүй ашиглах зарчим</h2>
+<p class="lead">Сургалт бүрийн эхний цаг нь эдгээр дүрэм. Байгууллагын журамд ч мөн адил тусгана.</p>
+<div class="pr">
+<div><h3>AI ноорог гаргана, хүн шийднэ</h3><p>Албан бичиг, гэрээ, тушаалыг хариуцсан ажилтан нь заавал шалгаж баталгаажуулна.</p></div>
+<div><h3>Хувийн мэдээлэл оруулахгүй</h3><p>Ажилтны хувийн хэрэг, цалин, эрүүл мэнд, харилцагчийн данс зэргийг AI-д оруулахгүй, эсвэл эхлээд кодолно.</p></div>
+<div><h3>Баримтыг эх сурвалжаас шалгана</h3><p>Сайхан бичигдсэн хариу зөв гэсэн үг биш. Тоо, хууль, нэрийг заавал тулгана.</p></div>
+<div><h3>Хэрэгслийн тохиргоог зөв хийнэ</h3><p>Өгөгдлөөр сургахыг унтрааж, байгууллагын эрх, түр чатыг зөв ашиглахыг заана.</p></div>
+<div><h3>Хууль, татварын асуудлыг мэргэжилтэнд</h3><p>AI нь хуульч, нягтлан, татварын зөвлөхийг орлохгүй. Тэдний дүгнэлт шаардлагатай газрыг ялгаж заана.</p></div>
+<div><h3>Хэмжиж, сайжруулна</h3><p>Хэрэглээ, хэмнэгдсэн цаг, алдааг бүртгэж журам, заавраа тогтмол шинэчилнэ.</p></div>
+</div>
+
+<h2 style="margin-top:56px">Ойрын нээлттэй сургалтууд</h2>
+<div class="scroll"><table class="sched stack"><thead><tr><th>Огноо</th><th>Хөтөлбөр</th><th>Хэлбэр</th><th>Цаг</th></tr></thead><tbody id="sched"></tbody></table></div>
+<p class="note">Хуваарь жишээ.</p>
+</div></section>
+
+<style>
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 0;list-style-position:outside}details p{color:var(--mute);margin:0 0 16px;max-width:75ch}
+</style>
+<section class="band" id="asuult"><div class="in">
+<h2>Түгээмэл асуулт</h2>
+<details><summary>Ажилтнууд маань компьютерийн мэдлэг багатай. Суралцаж чадах уу?</summary><p>Чадна. Хөтөлбөр энгийн чатаас эхэлдэг бөгөөд програмчлалын мэдлэг шаардахгүй. Түвшин ялгаатай бол бүлгийг хувааж заана.</p></details>
+<details><summary>Ямар AI хэрэгсэл ашиглах вэ?</summary><p>ChatGPT, Claude, Gemini, Microsoft Copilot-оос танай байгууллагад тохирохыг сонгоно. Аль хэдийн ашиглаж байгаа хэрэгсэл, төсөв, нууцлалын шаардлагыг харгалзана.</p></details>
+<details><summary>Төлбөртэй эрх заавал авах шаардлагатай юу?</summary><p>Үгүй. Суурь сургалтыг үнэгүй эрхээр хийж болно. Гэхдээ байгууллагын мэдээлэлтэй ажиллах бол өгөгдлөөр сургадаггүй байгууллагын эрх авахыг зөвлөдөг.</p></details>
+<details><summary>Ажилтнуудыг AI орлох гэж байна уу?</summary><p>Бидний зорилго бол давтагддаг ажлыг хөнгөвчилж, ажилтанд илүү чухал ажилд цаг гаргах явдал. Эцсийн шийдвэрийг үргэлж хүн гаргана.</p></details>
+<details><summary>Орон нутагт очиж заадаг уу?</summary><p>Онлайн сургалт аль ч аймагт боломжтой. Танхимаар очих тохиолдолд замын зардлыг тусад нь тохиролцоно.</p></details>
+</div></section>
+
+<style>
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.f{display:grid;gap:14px}.f label{display:grid;gap:6px;font-size:15px;font-weight:600}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#0a2540}
+.chk{display:flex;flex-wrap:wrap;gap:8px}.chk label{display:flex;align-items:center;gap:8px;font-weight:500;background:var(--card);padding:8px 12px;border-radius:10px;border:1px solid var(--line);min-height:44px}.chk input{min-height:0;width:18px;height:18px}
+.f button{background:var(--pink);color:#fff;border:0;font-weight:700;padding:0 22px;justify-self:start}
+.out{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.out pre{white-space:pre-wrap;font:15px/1.6 inherit;color:var(--mute);margin:12px 0;min-height:120px}
+.out button{background:transparent;border:1px solid var(--sky);color:var(--sky);padding:0 16px}
+.contact{margin-top:18px;color:var(--mute);font-size:15px}
+@media(max-width:760px){.form{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="zahialga"><div class="in">
+<h2>Сургалт захиалах</h2>
+<p class="lead">Ажилтнуудын хамгийн их цаг авдаг 2–3 ажлыг бичээд илгээвэл эхний уулзалтад тохирох хөтөлбөрийг бэлдэж очно.</p>
+<div class="form">
+<form class="f" id="frm">
+<label>Байгууллагын нэр<input id="org" required autocomplete="organization"></label>
+<label>Холбогдох хүн, утас<input id="who" required autocomplete="tel"></label>
+<label>Ажилтны тоо<input id="cnt" type="number" min="1" inputmode="numeric" value="10"></label>
+<label>Хэлбэр<select id="fmt"><option>Байгууллага дээр танхимаар</option><option>Онлайн шууд</option><option>Нээлттэй танхим</option><option>Бие даах видео</option><option>Хараахан шийдээгүй</option></select></label>
+<div><div style="font-size:15px;font-weight:600;margin-bottom:6px">Сонирхож буй хөтөлбөр</div><div class="chk" id="chk"></div></div>
+<label>Хамгийн их цаг авдаг ажлууд<textarea id="tasks" rows="4" placeholder="Жишээ нь: сарын тайлан нэгтгэх, албан бичиг бичих, ажлын байрны зар гаргах"></textarea></label>
+<button type="submit">Хүсэлт бэлтгэх</button>
+</form>
+<div class="out" aria-live="polite">
+<h3>Таны хүсэлт</h3>
+<pre id="res">Маягтыг бөглөөд «Хүсэлт бэлтгэх» дарна уу. Бэлэн болсон текстийг хуулж цахим шуудан эсвэл Messenger-ээр илгээнэ.</pre>
+<button type="button" id="copy">Хуулах</button> <span id="cmsg" class="note"></span>
+<div class="contact">Холбоо барих: утас, цахим шуудан, Facebook хуудсаа энд оруулна.</div>
+</div>
+</div>
+</div></section>
+
+<style>
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<footer><div class="in"><span>Ухаалаг ажил — хиймэл оюуны практик сургалт, нэвтрүүлэлт · Улаанбаатар</span><span>Монгол, англи хэлээр</span></div></footer>
+
+<script>
+{
+const P=[
+{id:"suuri",n:"AI-тай ажиллах үндэс",h:"3 цаг",who:"Бүх ажилтан",m:[
+["30 мин","AI гэж юу вэ, юунд сайн, юунд муу","ChatGPT, Claude, Gemini, Copilot-ийн ялгаа; AI баримт зохиох эрсдэл."],
+["40 мин","Сайн заавар (prompt) бичих","Үүрэг, нөхцөл, жишээ, гаралтын хэлбэр; хариуг давтан сайжруулах."],
+["30 мин","Аюулгүй ашиглах дүрэм","Юуг оруулж болохгүй, тохиргоо, мэдээллийг кодлох."],
+["60 мин","Дадлага: өөрийн ажил дээр","Албан бичиг, хураангуй, хүснэгт, цахим шуудангийн хариу."],
+["20 мин","Хариуг шалгах дадал","Эх сурвалжтай тулгах, тоог дахин бодох, хүний эцсийн хяналт."]],
+r:["Өдөр бүр ашиглах 10 prompt","AI ашиглах дүрмийн нэг хуудас"],
+o:["Ажилтан бүр өдөр тутмын 3 ажилдаа AI ашиглаж эхэлнэ"]},
+{id:"office",n:"Оффис + AI",h:"2 × 3 цаг",who:"Бичиг хэрэг, менежер, мэргэжилтэн",m:[
+["60 мин","Google Docs, Word-д AI","Ноорог, найруулга, орчуулга, урт баримтыг товчлох."],
+["60 мин","Sheets, Excel-д AI","Томьёо бичүүлэх, өгөгдөл цэвэрлэх, хүснэгтээс дүгнэлт гаргах."],
+["45 мин","Хурал ба цахим шуудан","Хурлын хэлэлцэх асуудал, тэмдэглэл, даалгаврын жагсаалт."],
+["45 мин","Илтгэл, слайд","Агуулгын бүтэц, слайдын текст, NotebookLM-ээр баримт судлах."],
+["90 мин","Дадлага: долоо хоногийн тайлан","Түүхий мэдээллээс 1 хуудас тайлан хүртэл."]],
+r:["Оффисын 25 prompt","Тайлангийн загвар"],
+o:["Тайлан, албан бичгийн хугацааг ойролцоогоор хоёр дахин богиносгох зорилт"]},
+{id:"hr",n:"Хүний нөөцөд AI",h:"6 цаг",who:"HR, удирдлага",m:[
+["60 мин","Ажлын байрны тодорхойлолт, зар","Нэг загвараас олон албан тушаалд тааруулах."],
+["60 мин","Сонгон шалгаруулалт","Ярилцлагын асуулт, үнэлгээний хуудас — анкетыг AI-д оруулахгүйгээр."],
+["60 мин","Журам, тушаал, гэрээний ноорог","Дотоод журам, сахилгын журмын бүтэц; хуулийн шалгалт хүнээр."],
+["45 мин","Дасан зохицох хөтөлбөр","Шинэ ажилтны checklist, эхний 30 хоногийн төлөвлөгөө."],
+["45 мин","Санал асуулга, шинжилгээ","Нэргүй санал асуулгын үр дүнгээс сэдэв, чиг хандлага гаргах."],
+["90 мин","Дадлага: HR prompt сан","Өөрийн байгууллагын 15 ажлын prompt-ыг хамтдаа бичих."]],
+r:["HR prompt сан","Хувийн мэдээлэл хамгаалах заавар"],
+o:["HR-ын давтагддаг баримтын ноорог хэдхэн минутад"]},
+{id:"san",n:"Нягтлан, санхүүд AI",h:"6 цаг",who:"Нягтлан, санхүүч",m:[
+["45 мин","Нууцлал ба кодлох","Данс, нэр, РД-г AI-д өгөхөөс өмнө кодлох хэрэгсэл."],
+["75 мин","Excel/Sheets томьёо, тулгалт","Банкны хуулга ангилах, авлага өглөгийн тулгалт."],
+["60 мин","Тайлбар ба дүгнэлт","Сарын санхүүгийн тайлангийн тайлбар, удирдлагад зориулсан товчлол."],
+["60 мин","Сар хаалтын checklist","Давтагддаг алхмуудыг журамлах."],
+["120 мин","Дадлага: өөрийн хүснэгт дээр","Кодолсон жинхэнэ файлаар бүтэн урсгал."]],
+r:["Санхүүгийн 15 prompt","Сар хаалтын checklist"],
+o:["Тоо бодуулахгүй, томьёо бичүүлж шалгах дадал"]},
+{id:"content",n:"Контент, маркетинг",h:"6 цаг",who:"Маркетинг, борлуулалт",m:[
+["60 мин","Брэндийн дуу хоолой","AI-д байгууллагын хэв маягийг заах."],
+["90 мин","Пост, зар, тайлбар","Facebook, Instagram пост; нэг санаанаас 10 хувилбар."],
+["60 мин","Зураг, дизайн","Canva AI, зургийн хэрэгслийн зөв хэрэглээ, зохиогчийн эрх."],
+["45 мин","Харилцагчийн чат","Түгээмэл асуултын хариулт, хариу өгөх загвар."],
+["105 мин","Дадлага: сарын контент төлөвлөгөө","30 хоногийн хуваарь, бэлэн текстүүд."]],
+r:["Контентын prompt сан","Сарын төлөвлөгөөний загвар"],
+o:["Нэг сарын контентыг нэг өдөрт бэлдэх"]},
+{id:"udir",n:"Удирдлагад: AI нэвтрүүлэх",h:"3 цаг",who:"Захирал, хэлтсийн дарга",m:[
+["40 мин","Хаана хэрэглэх, хаана болохгүй","Ажлуудыг цаг, эрсдэлээр нь эрэмбэлэх."],
+["40 мин","AI ашиглах журам","Мэдээллийн ангилал, хариуцлага, зөвшөөрөгдсөн хэрэгсэл."],
+["40 мин","Эрх, зардал, хэрэгсэл сонгох","Байгууллагын эрх, нууцлалын нөхцөл, төсөв."],
+["60 мин","60 хоногийн нэвтрүүлэлтийн төлөвлөгөө","Хариуцагч, KPI, хяналтын хүснэгт."]],
+r:["Журмын загвар","Нэвтрүүлэлтийн хяналтын хүснэгт"],
+o:["Батлахад бэлэн AI журам, төлөвлөгөө"]}];
+const tabs=document.getElementById('tabs'),prog=document.getElementById('prog');
+tabs.innerHTML=P.map((p,i)=>`<button role="tab" id="t-${p.id}" aria-selected="${i?'false':'true'}" data-i="${i}">${p.n}</button>`).join('');
+function show(i){const p=P[i];
+tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));
+prog.innerHTML=`<div><h3 style="font-size:24px;margin-bottom:6px">${p.n}</h3><p class="note" style="margin:0 0 14px">${p.h} · ${p.who}</p><ol class="mods">${p.m.map(x=>`<li><span class="t">${x[0]}</span><div><b>${x[1]}</b><p>${x[2]}</p></div></li>`).join('')}</ol></div>
+<aside class="side"><h4>Хүлээлгэн өгөх</h4><ul>${p.r.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Үр дүн</h4><ul>${p.o.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Хэлбэр</h4><ul><li>Танхим эсвэл онлайн</li><li>Гарын авлага, бичлэг</li></ul></aside>`;
+try{localStorage.setItem('ai-tab',i)}catch(e){}}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const c=+document.activeElement.dataset.i,n=(c+(e.key==='ArrowRight'?1:P.length-1))%P.length;tabs.children[n].focus();show(n)});
+let st=0;try{st=+(localStorage.getItem('ai-tab')||0);if(!P[st])st=0}catch(e){}show(st);
+
+const S=[["2027-01-14","AI-тай ажиллах үндэс","Онлайн шууд","15:00–18:00"],["2027-01-23","Оффис + AI","Нээлттэй танхим","10:00–17:00"],["2027-02-06","Хүний нөөцөд AI","Нээлттэй танхим","10:00–17:00"],["2027-02-18","Нягтлан, санхүүд AI","Онлайн шууд","2 өдөр, 15:00–18:00"]];
+document.getElementById('sched').innerHTML=S.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+document.getElementById('chk').innerHTML=P.map(p=>`<label><input type="checkbox" value="${p.n}">${p.n}</label>`).join('');
+const v=id=>document.getElementById(id).value.trim();
+document.getElementById('frm').addEventListener('submit',e=>{e.preventDefault();
+const ch=[...document.querySelectorAll('#chk input:checked')].map(x=>x.value);
+document.getElementById('res').textContent=`Сайн байна уу,\n\nМанай байгууллага AI сургалт захиалах хүсэлтэй байна.\n\nБайгууллага: ${v('org')}\nХолбогдох хүн: ${v('who')}\nАжилтны тоо: ${v('cnt')}\nХэлбэр: ${v('fmt')}\nХөтөлбөр: ${ch.length?ch.join(', '):'зөвлөгөө авах'}\nХамгийн их цаг авдаг ажлууд: ${v('tasks')||'—'}\n\nБаярлалаа.`;});
+document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('cmsg');try{await navigator.clipboard.writeText(document.getElementById('res').textContent);m.textContent='Хуулагдлаа'}catch(e){m.textContent='Текстийг сонгоод хуулна уу'}});
+}
+</script>
+</body>
+</html>
