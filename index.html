@@ -40,7 +40,7 @@ button,.btn{font:inherit;min-height:44px;border-radius:10px;cursor:pointer}:focu
 </style>
 <nav class="nav"><div class="in">
 <a class="logo" href="#top">Ухаалаг <b>ажил</b></a>
-<div class="links scroll"><a href="#tuvshin">5 түвшин</a><a href="#odor">Нэг өдөрт</a><a href="#bagts">Бэлэн багц</a><a href="#une">Үнэ</a><a href="#zarchim">Зарчим</a><a href="#asuult">Асуулт</a></div>
+<div class="links scroll"><a href="#tuvshin">5 түвшин</a><a href="#odor">Нэг өдөрт</a><a href="#bagts">Бэлэн багц</a><a href="#dadlaga">Дадлагын апп</a><a href="#une">Үнэ</a><a href="#zarchim">Зарчим</a><a href="#asuult">Асуулт</a></div>
 <a class="cta" href="#zahialga">Захиалах</a>
 </div></nav>
 
@@ -192,6 +192,22 @@ button,.btn{font:inherit;min-height:44px;border-radius:10px;cursor:pointer}:focu
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}.meta b{color:#fff;font-weight:600}
 </style>
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,36px)}
+.app h2{margin-bottom:10px}.app ul{margin:0 0 20px;padding-left:18px;color:var(--mute)}.app li{margin:4px 0}
+.dev{display:flex;gap:14px;justify-content:center;align-items:flex-end}
+.dev .pc{width:220px;aspect-ratio:16/10;border:6px solid #8fd3ff;border-radius:10px;background:#00a86b;position:relative}
+.dev .ph{width:74px;aspect-ratio:9/17;border:5px solid #ff5c8a;border-radius:14px;background:#00a86b}
+.dev span{display:block;height:8px;margin:10px;border-radius:4px;background:rgba(255,255,255,.85)}.dev span+span{width:60%}
+@media(max-width:760px){.app{grid-template-columns:1fr}.dev .pc{width:170px}}
+</style>
+<section class="band" id="dadlaga"><div class="in"><div class="app">
+<div><h2>Дадлагын аппыг туршиж үзээрэй</h2><p class="lead" style="margin-bottom:14px">Сургалтын өдөр ашигладаг «AI дадлагын талбар» апп. Утас болон компьютер аль алинд нь ажиллана, суулгах шаардлагагүй.</p>
+<ul><li>5 түвшин, нягтлангийн жинхэнэ ажил дээрх 12 даалгавар</li><li>Дэлгэцээ AI-д үзүүлэх, AI-аар компьютер дээр ажиллуулах дадлага</li><li>Нэг товчоор хуулдаг prompt ба skill</li><li>Гараар ба AI-тай хийх уралдааны таймер, онооны самбар</li></ul>
+<div class="row"><a class="cta" href="https://benerel106-commits.github.io/ai-surgalt/dadlaga/">Апп нээх</a><a class="ghost" href="#zahialga">Сургалт захиалах</a></div></div>
+<div class="dev" aria-hidden="true"><div class="pc"><span></span><span></span><span></span></div><div class="ph"><span></span><span></span></div></div>
+</div></div></section>
+
 <section class="band alt" id="helber"><div class="in">
 <h2>Хэлбэр</h2>
 <p class="lead">Аль ч хэлбэрээр ажилтан өөрийн жинхэнэ ажил дээр дадлага хийж, бэлэн хэрэгслээ авч үлдэнэ.</p>
@@ -296,7 +312,7 @@ const L=[
 {t:"Бэлэн prompt",s:"Тогтмол ажлаа бэлэн заавраар хийдэг",who:"Тайлан, зар, хурлын тэмдэглэл зэрэг давтагддаг ажлыг хэлтсийн нийтлэг prompt сангаас сонгож хийдэг.",put:"Хэлтэс бүрт 15–25 prompt, баримтын загвар, prompt сангийн хүснэгт.",res:"Давтагддаг ажлууд нэг хэв маягтай, хурдан болно.",time:"1 өдөр – 1 долоо хоног",q:"Тогтмол ажлуудад зориулсан, бүх ажилтан ашигладаг нийтлэг prompt сан байдаг уу?"},
 {t:"Өөрийн мэдлэгтэй",s:"AI танай баримт, журмыг мэддэг",who:"AI нь байгууллагын журам, загвар, өмнөх баримттай холбогдсон: «манай журмаар бол…» гэж асуухад хариулдаг.",put:"Project / мэдлэгийн сан, Drive холболт, нууцлалын кодлогч, AI ашиглах журам.",res:"Дотоод журмаас хариулт, танай загвараар баримт гарна.",time:"2–3 долоо хоног",q:"AI-г байгууллагын баримт, журам, загвартай (Project, мэдлэгийн сан) холбож ашигладаг уу?"},
 {t:"Skill ба урсгал",s:"Давтагддаг ажил нэг дуудлагаар",who:"Сарын тайлан, хуулга ангилах, зар бэлдэх зэрэг ажил skill болж, баг хуваалцан нэг дуудлагаар хийдэг.",put:"Хэлтсийн skill (Claude Skill, GPT, Gem), хуваалцах сан, оролт-гаралтын Sheets загвар.",res:"Олон алхамтай ажил минутад ноороглогдож, хүн шалгаад л гарна.",time:"1 сар",q:"Давтагддаг ажлууд skill / GPT / Gem болж, баг нь хуваалцан ашигладаг уу?"},
-{t:"Автомат туслах",s:"AI хуваарийн дагуу өөрөө ажилладаг",who:"Мэдээлэл цуглуулах, нэгтгэх, өглөөний тайлан зэрэг ажил хуваарийн дагуу өөрөө явж, хариуцагч нь баталдаг.",put:"Хуваарьт ажил, Gmail / Drive / Sheets холболт, Apps Script эсвэл холбогч, KPI хяналт.",res:"Өглөө ирэхэд тайлан, нэгтгэл бэлэн; хүн зөвхөн шалгаж шийднэ.",time:"2–3 сар",q:"Зарим ажил хуваарийн дагуу эсвэл системүүдийн холболтоор автоматаар явж, хүн шалгадаг уу?"}];
+{t:"Автомат туслах",s:"AI хуваарийн дагуу өөрөө ажилладаг",who:"Мэдээлэл цуглуулах, нэгтгэх, өглөөний тайлан зэрэг ажил хуваарийн дагуу өөрөө явж, хариуцагч нь баталдаг.",put:"Хуваарьт ажил, Gmail / Drive / Sheets холболт, Claude Desktop-ын компьютер ашиглах горим, KPI хяналт.",res:"Өглөө ирэхэд тайлан, нэгтгэл бэлэн; хүн зөвхөн шалгаж шийднэ.",time:"2–3 сар",q:"Зарим ажил хуваарийн дагуу эсвэл системүүдийн холболтоор автоматаар явж, хүн шалгадаг уу?"}];
 const st=document.getElementById('stairs'),lv=document.getElementById('lv');
 st.innerHTML=L.map((l,i)=>`<button type="button" style="--i:${i}" aria-pressed="false" data-i="${i}"><span class="n">${i+1}</span><span class="l">${l.t}</span></button>`).join('');
 function level(i){const l=L[i];st.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
