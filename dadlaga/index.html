@@ -35,7 +35,7 @@ input,textarea{font:inherit;font-size:16px;min-height:44px;border:2px solid var(
 .tabs{display:flex;gap:6px;margin-left:auto;overflow-x:auto}.tabs a{flex:none;color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:700;border:2px solid transparent}
 .tabs a[aria-current=page]{background:#fff;color:#0b0b0b}
 </style>
-<header class="top"><div class="wrap"><a class="brand" href="https://benerel106-commits.github.io/ai-surgalt/" style="color:#fff;text-decoration:none" title="Үндсэн сайт руу">AI дадлагын талбар</a><nav class="tabs" id="tabs"><a href="#start">Эхлэх</a><a href="#map">Даалгавар</a><a href="#board">Оноо</a><a href="#result">Үр дүн</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="https://benerel106-commits.github.io/ai-surgalt/" style="color:#fff;text-decoration:none" title="Үндсэн сайт руу">AI дадлагын талбар</a><span class="prog-name" id="pn"></span><nav class="tabs" id="tabs"><a href="#start">Эхлэх</a><a href="#map">Даалгавар</a><a href="#board">Оноо</a><a href="#result">Үр дүн</a></nav><button class="out" id="logout" type="button" hidden>Гарах</button></div></header>
 
 <main id="view"></main>
 
@@ -96,6 +96,16 @@ table.key{width:100%;border-collapse:collapse;font-size:14px}.key td,.key th{bor
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:20;padding:16px}.dlg.on{display:grid}
 .dlg .box{max-width:420px}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}.toast.on{opacity:1}
+</style>
+<style>
+.gate{min-height:calc(100vh - 70px);display:grid;place-items:center;padding:24px}
+.gate .box{max-width:460px;width:100%;border-width:3px;text-align:left}
+.gate h1{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
+.gate input{font-size:22px;letter-spacing:.12em;text-transform:uppercase;margin:14px 0 10px}
+.gate .err{color:var(--pki);background:var(--pk);border-radius:8px;padding:8px 12px;margin:0 0 10px;display:none}
+.tabs[hidden],.out[hidden]{display:none}.gate input::placeholder{text-transform:none;letter-spacing:0}
+.prog-name{font-size:13px;opacity:.9;margin-left:8px;font-weight:600}
+.out{background:transparent;border-color:#fff;color:#fff;min-height:36px}
 </style>
 <div class="dlg" id="dlg"><div class="box"><h3 id="dq">Итгэлтэй байна уу?</h3><p class="note" id="dn"></p><div class="bar" style="margin:12px 0 0"><button id="dno">Болих</button><button class="p" id="dyes">Тийм</button></div></div></div>
 <div class="toast" id="toast"></div>
@@ -245,6 +255,13 @@ description: Харилцагчид дутуу баримтаа ирүүлэхи
 Claude, энэ ажлыг хөнгөвчлөх 3 арга санал болго (prompt, skill, автомат урсгал), тус бүрийн давуу, сул талыг хүснэгтээр. Дараа нь хамгийн хурдан хэрэгжүүлэх аргын бэлэн prompt эсвэл SKILL.md-г бич.`,
  tip:"Ялагч багийг шагнахыг удирдлагатай урьдчилан тохиролцоно. Ялагч багийн шийдлийг prompt сангийн шинэ карт болгоно."}];
 
+const PROG={"FIN2026":"Санхүүгийн outsourcing баг"};
+const getCode=()=>{let c=new URLSearchParams(location.search).get('code');if(c){c=c.trim().toUpperCase();if(PROG[c]){try{localStorage.setItem('aiws-code',c)}catch(e){}return c}}try{const s=localStorage.getItem('aiws-code');if(s&&PROG[s])return s}catch(e){}return null};
+let CODE=getCode();
+function vGate(bad){document.getElementById('tabs').hidden=true;document.getElementById('logout').hidden=true;document.getElementById('pn').textContent='';
+V.innerHTML=`<div class="gate"><form class="box" id="gf"><h1>Сургалтад нэвтрэх</h1><p class="note" style="font-size:15px;margin:0">Сургагчаас авсан сургалтын кодоо оруулна уу.</p><input id="gc" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Жишээ: ABC123" aria-label="Сургалтын код"><p class="err" id="ge" style="display:${bad?'block':'none'}">Код буруу байна. Сургагчаасаа дахин лавлана уу.</p><button class="p" style="width:100%">Нэвтрэх</button></form></div>`;
+document.getElementById('gf').onsubmit=e=>{e.preventDefault();const c=document.getElementById('gc').value.trim().toUpperCase();if(PROG[c]){CODE=c;try{localStorage.setItem('aiws-code',c)}catch(e){}location.hash='start';route()}else vGate(true)};document.getElementById('gc').focus()}
+document.getElementById('logout').onclick=()=>{CODE=null;try{localStorage.removeItem('aiws-code')}catch(e){}vGate(false)};
 const K='aiws-v1';let S={people:[],done:{},meas:{}};
 try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x&&Array.isArray(x.people))S=Object.assign(S,x)}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
@@ -310,7 +327,8 @@ ${rows.map(r=>`<tr><td>${r.m.t}</td><td class="n">${r.h||'—'} мин</td><td c
 <div class="bar" style="margin-top:16px"><button class="p" id="cpr">Удирдлагад илгээх товчлол хуулах</button></div></div>`;
  document.getElementById('cpr').onclick=async()=>{const t=`AI дадлагын сургалтын үр дүн\nОролцогч: ${S.people.length}\nХэмжсэн ажил: ${cnt}\nНэг хүнд сард: ${per.toFixed(1)} цаг\nБагаараа сард: ${tot.toFixed(0)} цаг\n\n`+rows.filter(r=>r.h&&r.a).map(r=>`${r.m.t}: ${r.h} → ${r.a} мин, сард ${r.sv.toFixed(1)} цаг`).join('\n');try{await navigator.clipboard.writeText(t);toast('Хуулагдлаа')}catch(e){toast('Хуулах боломжгүй байна')}}}
 
-function route(){clearInterval(tm);run=false;t0=0;const h=location.hash.slice(1)||'start';const m=M.find(x=>x.id===h);
+function route(){clearInterval(tm);run=false;t0=0;if(!CODE){vGate(new URLSearchParams(location.search).has('code'));return}
+ document.getElementById('tabs').hidden=false;document.getElementById('logout').hidden=false;document.getElementById('pn').textContent='· '+PROG[CODE];const h=location.hash.slice(1)||'start';const m=M.find(x=>x.id===h);
  document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(m?'map':h)?'page':'false'));
  if(m)vMis(m);else if(h==='map')vMap();else if(h==='board')vBoard();else if(h==='result')vResult();else vStart();scrollTo(0,0)}
 addEventListener('hashchange',route);route();
